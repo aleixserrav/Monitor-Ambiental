@@ -1,0 +1,31 @@
+services:
+  mqtt-broker:
+    image: emqx/emqx:latest
+    container_name: emqx
+    restart: unless-stopped
+    ports:
+      - "1883:1883"    # MQTT TCP
+      - "18083:18083"  # Dashboard web
+    volumes:
+      - emqx-data:/opt/emqx/data
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"   # Grafana
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./data:/var/lib/grafana/sqlite
+
+  influxdb:
+    image: influxdb:2
+    container_name: influx_db
+    restart: unless-stopped
+    ports:
+      - "8086:8086"    
+
+volumes:
+  emqx-data:
+  grafana-data:
