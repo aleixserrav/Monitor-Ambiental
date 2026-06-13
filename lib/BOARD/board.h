@@ -15,4 +15,4 @@
 
 #define GREEN_LED             2U
 #define YELLOW_LED            14U
-#define RED_LED               17U
+#define RED_LED               5U

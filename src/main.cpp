@@ -134,13 +134,13 @@ static bool publish_data(float temperature, float humidity, uint16_t co2, air_qu
 /* Updates the OLED screen with the latest environmental readings. */
 static void update_screen(float temperature, float humidity, uint16_t co2){
   char msg[32];
-  snprintf(msg, sizeof(msg), "TEMP: %6.1fC", temperature);
+  snprintf(msg, sizeof(msg), "TEMP: %.1fC      ", temperature);
   screen_draw_text(0, 0, msg, strlen(msg));
 
-  snprintf(msg, sizeof(msg), "HUM: %7.1f%%", humidity);
+  snprintf(msg, sizeof(msg), "HUM: %.1f%%     ", humidity);
   screen_draw_text(0, 23, msg, strlen(msg));
 
-  snprintf(msg, sizeof(msg), "CO2: %7d", co2);
+  snprintf(msg, sizeof(msg), "CO2: %u     ", co2);
   screen_draw_text(0, 46, msg, strlen(msg));
 }
 

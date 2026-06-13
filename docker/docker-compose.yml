@@ -8,6 +8,16 @@ services:
       - "18083:18083"  # Dashboard web
     volumes:
       - emqx-data:/opt/emqx/data
+      - emqx-log:/opt/emqx/log
+
+  influxdb:
+    image: influxdb:2
+    container_name: influx_db
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb-data:/var/lib/influxdb2 
 
   grafana:
     image: grafana/grafana:latest
@@ -17,15 +27,23 @@ services:
       - "3000:3000"   # Grafana
     volumes:
       - grafana-data:/var/lib/grafana
-      - ./data:/var/lib/grafana/sqlite
-
-  influxdb:
-    image: influxdb:2
-    container_name: influx_db
+    depends_on:
+      - influxdb
+    
+  python-backend:
+    build: ./python
+    container_name: python_backend
     restart: unless-stopped
-    ports:
-      - "8086:8086"    
+    depends_on:
+      - mqtt-broker
+      - influxdb
+    environment:
+      MQTT_USERNAME: ${MQTT_USERNAME}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      INFLUX_TOKEN: ${INFLUX_TOKEN}
 
 volumes:
   emqx-data:
+  emqx-log:
   grafana-data:
+  influxdb-data:

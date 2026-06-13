@@ -97,6 +97,17 @@ escritura definida en la aplicación, evitando escrituras innecesarias en flash.
 - `lib/TIME_MANAGER`: librería que permite la sincronización horaria mediante SNTP.
 - `lib/TINY_JSON`: parser JSON ligero.
 
+## Docker
+
+El directorio `docker` contiene la estructura auxiliar que recibe, almacena y
+visualiza las medidas publicadas por el dispositivo. `docker-compose.yml`
+levanta un broker MQTT EMQX, InfluxDB, Grafana y un backend Python.
+
+El backend se encuentra en `docker/python`: `backend.py` se suscribe al topic
+MQTT del estado ambiental y guarda las lecturas en InfluxDB; `Dockerfile` y
+`requirements.txt` definen la imagen y sus dependencias. Las credenciales se
+configuran mediante `.env`, tomando `.env_example` como plantilla.
+
 ## Colaboración
 
 Este proyecto utiliza la librería ESPfuscate para ofuscar credenciales en el
